@@ -1,12 +1,18 @@
-"""Write the one-line comedy entry for the make.fun 'Your Phone at 3%' bounty."""
+"""Write the one-line comedy entry for the make.fun 'Your Phone at 3%' bounty.
+
+The entry is a single original funny sentence about a phone at 3% battery,
+written as plain UTF-8 text to entry.txt in the output directory.
+"""
 
 import os
 
-ENTRY = "Tell my charger it wasn't distance that killed us; it was the couch."
+ENTRY = "At 3%, my phone burned 1% showing me a pop-up ad for a power bank."
 
 
 def validate_entry(text):
-    """Enforce the bounty gate: 1-140 characters, not only whitespace."""
+    """Enforce the bounty gate: one line, 1-140 characters, not only whitespace."""
+    if "\n" in text or "\r" in text:
+        raise ValueError("entry must be a single line")
     if not text.strip():
         raise ValueError("entry must not be only whitespace")
     if not 1 <= len(text) <= 140:
